@@ -1,0 +1,14 @@
+﻿{
+    "version":  "auto",
+    "ramGB":  6,
+    "port":  25565,
+    "bedrockPort":  19132,
+    "drive":  {
+                  "enabled":  true,
+                  "folderName":  "MinecraftServer",
+                  "pathOverride":  ""
+              },
+    "playit":  {
+                   "enabled":  true
+               }
+}
