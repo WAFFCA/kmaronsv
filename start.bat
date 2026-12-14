@@ -17,12 +17,11 @@ if /i "%PLAYIT%"=="True" if exist runtime\playit.secret (
   start "playit-kmaronsv" /min runtime\playit.exe --secret_path runtime\playit.secret --stdout start
 )
 
-cd server
-"%JAVA%" -Xms%RAM%G -Xmx%RAM%G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:InitiatingHeapOccupancyPercent=15 -Dusing.aikars.flags=https://mcflags.emc.gs -jar paper.jar --nogui
-cd ..
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run-server.ps1
 
 taskkill /fi "WINDOWTITLE eq playit-kmaronsv*" /f >nul 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\drive-sync.ps1 push
 echo Servidor detenido.
 pause
+
 
