@@ -3,3 +3,6 @@ server/
 *.zip
 *.log
 *.secret
+
+.tmp.driveupload/
+.tmp.drivedownload/
